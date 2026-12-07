@@ -1,0 +1,93 @@
+version: '2.0'
+context:
+  schema:
+    policy_id: str
+    amount: str
+activities:
+  SendObligationData:
+    timeout: 10
+    config:
+      method: POST
+      url: /api/obligations
+      data:
+        policyId: ctx.policy_id
+        amount: ctx.amount
+        currency: RUB
+  GetPaymentLink:
+    timeout: 10
+    config:
+      method: POST
+      url: /api/payment-links
+      data:
+        obligationId: ctx.data.resolved_obligation.id
+        amount: ctx.data.resolved_obligation.payload.amount
+        currency: RUB
+  CheckPayment:
+    timeout: 10
+  SendToEmail:
+    timeout: 30
+  GetObligation:
+    timeout: 30
+    config:
+      method: GET
+      url: /api/obligations/{obligation_id}
+      path-params:
+        obligation_id: ctx.wait_results.await_payment_status.payload.payload.obligationId
+  GetPayment:
+    timeout: 30
+    config:
+      method: GET
+      url: /api/payments/{payment_id}
+      path-params:
+        payment_id: ctx.wait_results.await_payment_status.payload.id
+  SetStatus:
+    timeout: 30
+pipeline:
+  name: PaymentPolicyWorkflow
+  steps:
+    - name: send_obligation_data
+      type: sequential
+      activity: SendObligationData
+      output: resolved_obligation
+    - name: get_payment_link
+      type: sequential
+      activity: GetPaymentLink
+      output: resolved_payment_link
+    - name: send_to_email
+      type: sequential
+      activity: SendToEmail
+      output: message_id
+    - name: await_payment_status
+      type: wait
+      signals:
+        - payment_received
+      timeout: 360h
+      output:
+        payment_source: source
+        payment_payload: payload
+    - name: process_payment_status
+      type: conditional
+      condition: on_wait_result
+      source: await_payment_status
+      branches:
+        - case: payment_received
+          steps:
+            - name: get_data
+              type: parallel
+              activities:
+                - activity: GetObligation
+                  output: obligation
+                - activity: GetPayment
+                  output: payment
+        - case: __timeout__
+          steps:
+            - name: process_timeout
+              type: sequential
+              activity: SetStatus
+              output: status
+      default:
+        steps: []
+    - name: check_payment
+      type: sequential
+      activity: CheckPayment
+      output: result_status

@@ -1,0 +1,19 @@
+version: "2.0"
+activities:
+  GetDraft:
+    timeout: 15
+    retries: 2
+  MapDraft:
+    timeout: 5
+    retries: 1
+pipeline:
+  name: DemoWorkflow
+  steps:
+    - name: get_draft
+      type: sequential
+      activity: GetDraft
+      output: document
+    - name: map_draft
+      type: sequential
+      activity: MapDraft
+      output: policy_fields

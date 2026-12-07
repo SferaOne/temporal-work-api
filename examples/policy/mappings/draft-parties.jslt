@@ -1,0 +1,46 @@
+def attribute(value)
+  {"value": $value, "source": "DRAFT", "confidence": 1.0}
+
+[for (fallback(.data.document.parties, []))
+  let p = .person
+  let id = $p.idCard
+  let license = $p.driverLicense
+  {
+    "draftPartyId": fallback(.draftPartyId, ""),
+    "role": fallback(.role, ""),
+    "person": {
+      "partyType": fallback(.partyType, "PERSON"),
+      "attributes": {
+        "fullName": attribute(join([fallback($p.lastName, ""), fallback($p.firstName, ""), fallback($p.middleName, "")], " ")),
+        "birthDate": attribute(fallback($p.birthDate, "")),
+        "inn": attribute(fallback($p.inn, "")),
+        "snils": attribute(fallback($p.snils, "")),
+        "phone": attribute(fallback($p.phone, "")),
+        "email": attribute(fallback($p.email, "")),
+        "document": attribute({
+          "type": fallback($id.docType, "12"),
+          "series": fallback($id.docSeries, ""),
+          "number": fallback($id.docNumber, ""),
+          "issuedDate": fallback($id.issueDate, ""),
+          "birthPlace": fallback($p.birthPlace, ""),
+          "countryCode": fallback($id.countryCode, ""),
+          "lastName": fallback($p.lastName, ""),
+          "firstName": fallback($p.firstName, ""),
+          "middleName": fallback($p.middleName, ""),
+          "birthDate": fallback($p.birthDate, ""),
+          "address": "0e8a15ac-7066-46eb-807c-af52c74b7190",
+          "needFoivCheckIndicator": fallback($id.needFoivCheckIndicator, "")
+        }),
+        "driverLicense": attribute({
+          "type": fallback($license.docType, "20"),
+          "series": fallback($license.docSeries, ""),
+          "number": fallback($license.docNumber, ""),
+          "issuedDate": fallback($license.issueDate, ""),
+          "countryCode": fallback($license.countryCode, ""),
+          "firstLicensedDate": fallback($license.firstLicensedDate, ""),
+          "drivingExperience": fallback($license.drivingExperience, "")
+        })
+      }
+    }
+  }
+]

@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: temporal-worker
+  servlet:
+    multipart:
+      max-file-size: 24MB
+      max-request-size: 25MB
+server:
+  port: ${WORKER_HTTP_PORT:8071}
+  shutdown: graceful
+springdoc:
+  swagger-ui:
+    path: /swagger/index.html

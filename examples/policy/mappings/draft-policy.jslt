@@ -1,0 +1,15 @@
+def immutable(type, value)
+  {"type": $type, "targetType": "IMMUTABLE_VALUE", "value": $value}
+
+let document = .data.document
+{
+  "policyId": .policy_id,
+  "relations": [
+    immutable("EXTERNAL_IDENTIFIERS", if ($document.internalIds == null) {} else $document.internalIds),
+    immutable("INSURANCE_CONTRACT", if ($document.insuranceContract == null) {} else $document.insuranceContract),
+    immutable("INSURED_OBJECT_TERMS", {
+      "objectId": "019a3333-3333-7333-8333-333333333333",
+      "risksByInsuranceKind": []
+    })
+  ]
+}

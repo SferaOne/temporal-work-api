@@ -1,0 +1,7 @@
+let value = .response.document.value
+if (is-string($value))
+  from-json($value)
+else if (is-object($value))
+  $value
+else
+  error("document.value must be a policy projection")

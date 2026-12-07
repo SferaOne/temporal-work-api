@@ -1,0 +1,50 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-02 19:15:27,014 INFO  [background-preinit] org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final 
+2026-12-02 19:15:27,106 INFO  [main] dev.temporalwork.worker.WorkerApplication - Starting WorkerApplication v0.1.0 using Java 21.0.13.1 with PID 207230 (/home/maxim/Documents/Docs/miSources/java/temporal-work-api/worker/build/libs/worker-service-0.1.0.jar started by maxim in /home/maxim/Documents/Docs/miSources/java/temporal-work-api) 
+2026-12-02 19:15:27,106 INFO  [main] dev.temporalwork.worker.WorkerApplication - The following 1 profile is active: "service" 
+2026-12-02 19:15:28,714 INFO  [main] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 36547 (http) 
+2026-12-02 19:15:28,728 INFO  [main] org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-127.0.0.1-36547"] 
+2026-12-02 19:15:28,731 INFO  [main] org.apache.catalina.core.StandardService - Starting service [Tomcat] 
+2026-12-02 19:15:28,731 INFO  [main] org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55] 
+2026-12-02 19:15:28,770 INFO  [main] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext 
+2026-12-02 19:15:28,771 INFO  [main] org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1590 ms 
+2026-12-02 19:15:29,131 INFO  [main] org.pf4j.DefaultPluginStatusProvider - Enabled plugins: [] 
+2026-12-02 19:15:29,131 INFO  [main] org.pf4j.DefaultPluginStatusProvider - Disabled plugins: [] 
+2026-12-02 19:15:29,143 INFO  [main] org.pf4j.DefaultPluginManager - PF4J version 3.16.1 in 'deployment' mode 
+2026-12-02 19:15:29,191 INFO  [main] org.pf4j.AbstractPluginManager - Plugin 'activity-http@0.1.0' resolved 
+2026-12-02 19:15:29,194 INFO  [main] org.pf4j.AbstractPluginManager - Plugin 'activity-remap@0.1.0' resolved 
+2026-12-02 19:15:29,201 INFO  [main] org.pf4j.AbstractPluginManager - Plugin 'activity-mail@0.1.0' resolved 
+2026-12-02 19:15:29,201 INFO  [main] org.pf4j.AbstractPluginManager - Start plugin 'activity-http@0.1.0' 
+2026-12-02 19:15:29,201 INFO  [main] org.pf4j.AbstractPluginManager - Start plugin 'activity-remap@0.1.0' 
+2026-12-02 19:15:29,201 INFO  [main] org.pf4j.AbstractPluginManager - Start plugin 'activity-mail@0.1.0' 
+2026-12-02 19:15:29,564 INFO  [main] dev.temporalwork.worker.TemporalEndpoint - Connecting to Temporal at 127.0.0.1:7233 (namespace default) 
+2026-12-02 19:15:30,879 INFO  [main] dev.temporalwork.worker.WorkerHost - Worker started namespace=default task_queue=print-policy-live-20261202-191525-b04578 scenario=/tmp/worker-scenario-8519015278226789012/print-policy.yaml activities=[GetPolicyProjection, GetPartyProjection, GetInshuranceObjectProjection, ResolvePolicy, PrintPolicy, ConvertToPdf, UploadFileActivity, SendEmailNotification, SendErrorEmailNotification] 
+2026-12-02 19:15:31,708 INFO  [main] org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-127.0.0.1-36547"] 
+2026-12-02 19:15:31,728 INFO  [main] org.springframework.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port 36547 (http) with context path '/' 
+2026-12-02 19:15:31,744 INFO  [main] dev.temporalwork.worker.WorkerApplication - Started WorkerApplication in 5.289 seconds (process running for 5.996) 
+2026-12-02 19:15:31,748 WARN  [main] org.springdoc.core.events.SpringDocAppInitializer - SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false' 
+2026-12-02 19:15:31,748 WARN  [main] org.springdoc.core.events.SpringDocAppInitializer - SpringDoc /swagger/index.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false' 
+2026-12-02 19:15:32,159 INFO  [http-nio-127.0.0.1-36547-exec-1] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet' 
+2026-12-02 19:15:32,159 INFO  [http-nio-127.0.0.1-36547-exec-1] org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet' 
+2026-12-02 19:15:32,160 INFO  [http-nio-127.0.0.1-36547-exec-1] org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms 
+2026-12-02 19:15:33,235 INFO  [workflow-method-print-policy-live-20261202-191525-b04578-01a2378a-2e29-7a35-abda-448f37952b71] dev.temporalwork.worker.YamlWorkflowImpl - Workflow started phase="started" workflow_id="print-policy-live-20261202-191525-b04578" run_id="01a2378a-2e29-7a35-abda-448f37952b71" root_workflow_id="print-policy-live-20261202-191525-b04578" task_queue="print-policy-live-20261202-191525-b04578"
+2026-12-02 19:16:00,885 INFO  [workflow-method-print-policy-live-20261202-191525-b04578-01a2378a-2e29-7a35-abda-448f37952b71] dev.temporalwork.worker.YamlWorkflowImpl - Workflow completed phase="completed" workflow_id="print-policy-live-20261202-191525-b04578" run_id="01a2378a-2e29-7a35-abda-448f37952b71" root_workflow_id="print-policy-live-20261202-191525-b04578" task_queue="print-policy-live-20261202-191525-b04578" step="completed"
+2026-12-02 19:16:01,080 INFO  [SpringApplicationShutdownHook] org.springframework.boot.web.embedded.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete 
+2026-12-02 19:16:01,085 INFO  [tomcat-shutdown] org.springframework.boot.web.embedded.tomcat.GracefulShutdown - Graceful shutdown complete 
+2026-12-02 19:16:01,095 INFO  [SpringApplicationShutdownHook] dev.temporalwork.worker.WorkerHost - Stopping worker task_queue=print-policy-live-20261202-191525-b04578 
+2026-12-02 19:16:01,393 INFO  [SpringApplicationShutdownHook] io.temporal.serviceclient.WorkflowServiceStubsImpl - shutdownNow 
+2026-12-02 19:16:01,405 INFO  [SpringApplicationShutdownHook] org.pf4j.AbstractPluginManager - Stop plugin 'activity-mail@0.1.0' 
+2026-12-02 19:16:01,406 INFO  [SpringApplicationShutdownHook] org.pf4j.AbstractPluginManager - Stop plugin 'activity-remap@0.1.0' 
+2026-12-02 19:16:01,406 INFO  [SpringApplicationShutdownHook] org.pf4j.AbstractPluginManager - Stop plugin 'activity-http@0.1.0' 
+2026-12-02 19:16:01,406 INFO  [SpringApplicationShutdownHook] org.pf4j.AbstractPluginManager - Unload plugin 'activity-http@0.1.0' 
+2026-12-02 19:16:01,406 INFO  [SpringApplicationShutdownHook] org.pf4j.AbstractPluginManager - Unload plugin 'activity-remap@0.1.0' 
+2026-12-02 19:16:01,407 INFO  [SpringApplicationShutdownHook] org.pf4j.AbstractPluginManager - Unload plugin 'activity-mail@0.1.0' 

@@ -1,0 +1,10 @@
+let projection = .data.projection
+let drivers = if (is-array($projection.DRIVER)) $projection.DRIVER
+              else if (is-object($projection.DRIVER)) [$projection.DRIVER]
+              else []
+[for ([
+  {"role": "OWNER", "targetId": $projection.OWNER.targetId},
+  {"role": "POLICY_HOLDER", "targetId": $projection.POLICY_HOLDER.targetId}
+] + [for ($drivers) {"role": "DRIVER", "targetId": .targetId}])
+  . if (.targetId)
+]

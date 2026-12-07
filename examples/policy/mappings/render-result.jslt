@@ -1,0 +1,5 @@
+{
+  "file_name": .response.name,
+  "file_size": .response.size,
+  "docx_file": .response
+}

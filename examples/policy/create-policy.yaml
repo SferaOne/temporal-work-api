@@ -1,0 +1,108 @@
+version: '2.0'
+context:
+  schema:
+    policy_id: str
+    draft_id: str
+activities:
+  GetDraft:
+    timeout: 30
+    retries: 3
+    config:
+      method: GET
+      url: /api/drafts/{draft_id}
+      path-params:
+        draft_id: ctx.draft_id
+  ExtractPDNDataFromDraft:
+    timeout: 30
+    retries: 1
+  SendPDNDataToCustomerProfile:
+    timeout: 60
+    retries: 3
+  ExtractInsuranceObjectDataFromDraft:
+    timeout: 30
+    retries: 1
+  SendInsuranceObjectDataToInsurObjectStorage:
+    timeout: 60
+    retries: 3
+  ExtractPolicyDataFromDraft:
+    timeout: 30
+    retries: 1
+  ResolvePolicyReferences:
+    timeout: 30
+    retries: 1
+  CreatePolicy:
+    timeout: 60
+    retries: 3
+    config:
+      method: POST
+      url: /api/policies/resolved
+      data:
+        policyId: ctx.policy_id
+        __relations: ctx.data.resolved_policy.relations
+workflows:
+  PrintPolicyWorkflow:
+    scenario: ./print-policy.yaml
+    task-queue: print-policy-queue
+  PaymentPolicyWorkflow:
+    scenario: ./payment-policy.yaml
+    task-queue: payment-policy-queue
+pipeline:
+  name: CreatePolicyWorkflow
+  steps:
+    - name: get_draft
+      type: sequential
+      activity: GetDraft
+      output: document
+    - name: payment_policy_workflow
+      type: subflow
+      workflow: PaymentPolicyWorkflow
+      input:
+        policy_id: ctx.policy_id
+        amount: ctx.data.document.insuranceContract.totalPremiumAmount
+      output:
+        payment_workflow_id: context.workflow_id
+    - name: process_payment_status
+      type: conditional
+      condition: on_choice
+      source: ctx.results.PaymentPolicyWorkflow.data.result_status
+      branches:
+        - case: received
+          steps:
+            - name: extract_draft_data
+              type: parallel
+              activities:
+                - activity: ExtractPDNDataFromDraft
+                  output: parties
+                - activity: ExtractInsuranceObjectDataFromDraft
+                  output: objects
+                - activity: ExtractPolicyDataFromDraft
+                  output: policy_data
+            - name: materialize_external_entities
+              type: parallel
+              activities:
+                - activity: SendPDNDataToCustomerProfile
+                  output: resolved_parties
+                - activity: SendInsuranceObjectDataToInsurObjectStorage
+                  output: resolved_insurance_objects
+            - name: resolve_policy_references
+              type: sequential
+              activity: ResolvePolicyReferences
+              output: resolved_policy
+            - name: create_policy
+              type: sequential
+              activity: CreatePolicy
+            - name: print_policy_workflow
+              type: subflow
+              workflow: PrintPolicyWorkflow
+              input:
+                policy_id: ctx.policy_id
+              output:
+                print_workflow_id: context.workflow_id
+        - case: rejected
+          steps: []
+        - case: cancelled
+          steps: []
+        - case: timeout
+          steps: []
+      default:
+        steps: []

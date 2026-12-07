@@ -1,0 +1,21 @@
+{
+  "uuid": "84d4ebb3-dfe1-45c0-ab37-408cc0ac188e",
+  "filename": "01a162e4-43fa-70c4-9dec-7277f39400b1.pdf",
+  "contentType": "application/pdf",
+  "size": 118785,
+  "checksum": "fa0bc4d1561ef6943268cb3b884e2c7eb1839444d6421d659eaa02d818ba113e",
+  "status": "READY",
+  "entityType": null,
+  "entityId": null,
+  "tags": [
+    "legal"
+  ],
+  "worm": {
+    "mode": "",
+    "retentionDays": 0,
+    "retainUntil": null,
+    "legalHold": false
+  },
+  "createdAt": "2026-12-02T16:16:00.731738Z",
+  "bucketId": "b-ece22f31-1613-4ab4-92ad-923aee56bd4b"
+}

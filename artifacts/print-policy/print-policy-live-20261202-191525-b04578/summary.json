@@ -1,0 +1,38 @@
+{
+  "success": true,
+  "workflow_id": "print-policy-live-20261202-191525-b04578",
+  "policy_id": "01a162e4-43fa-70c4-9dec-7277f39400b1",
+  "run_id": "01a2378a-2e29-7a35-abda-448f37952b71",
+  "activities": [
+    "ConvertToPdf",
+    "GetInshuranceObjectProjection",
+    "GetPartyProjection",
+    "GetPolicyProjection",
+    "PrintPolicy",
+    "ResolvePolicy",
+    "SendEmailNotification",
+    "UploadFileActivity"
+  ],
+  "files": {
+    "01a162e4-43fa-70c4-9dec-7277f39400b1.docx": {
+      "bytes": 294887,
+      "sha256": "4fe913a7a43a00e470fbce15722a48b248090529797eefefaf9a82bcb651df1c"
+    },
+    "01a162e4-43fa-70c4-9dec-7277f39400b1.pdf": {
+      "bytes": 118785,
+      "sha256": "fa0bc4d1561ef6943268cb3b884e2c7eb1839444d6421d659eaa02d818ba113e"
+    },
+    "notification.eml": {
+      "bytes": 163368,
+      "sha256": "63d6672743c3927322bdc50b20ea594154817eed5dbf0d37d16b4158fd33b866"
+    }
+  },
+  "docx_integrity_ok": true,
+  "pdf_header_ok": true,
+  "pdf_pages": 1,
+  "eml_pdf_matches": true,
+  "storage_uuid": "84d4ebb3-dfe1-45c0-ab37-408cc0ac188e",
+  "storage_download_bytes": 118785,
+  "storage_download_sha256": "fa0bc4d1561ef6943268cb3b884e2c7eb1839444d6421d659eaa02d818ba113e",
+  "storage_pdf_matches": true
+}

@@ -1,0 +1,210 @@
+GetDraft@1:
+  plugin: activity-http
+  kind: http
+  connection: draft
+  response-schema: DraftResponse@1
+ExtractPDNDataFromDraft@1:
+  plugin: activity-remap
+  kind: remap
+  transform-file: mappings/draft-parties.jslt
+  source-schema: DraftRemapContext@1
+  target-schema: DraftParties@1
+  result-key: parties
+ExtractInsuranceObjectDataFromDraft@1:
+  plugin: activity-remap
+  kind: remap
+  transform-file: mappings/draft-objects.jslt
+  source-schema: DraftRemapContext@1
+  target-schema: DraftObjects@1
+  result-key: objects
+ExtractPolicyDataFromDraft@1:
+  plugin: activity-remap
+  kind: remap
+  transform-file: mappings/draft-policy.jslt
+  source-schema: DraftRemapContext@1
+  target-schema: PolicyRelations@1
+  result-key: policy_data
+SendPDNDataToCustomerProfile@1:
+  plugin: activity-http
+  kind: http
+  connection: customer-profile
+  method: POST
+  url: /api/parties
+  items: ctx.data.parties
+  data: item.person
+  response-schema: CreatedParty@1
+  response-transform: mappings/stored-party.jslt
+  result-key: resolved_parties
+SendInsuranceObjectDataToInsurObjectStorage@1:
+  plugin: activity-http
+  kind: http
+  connection: insurance-object
+  method: POST
+  url: /api/objects
+  items: ctx.data.objects
+  data: item.object
+  response-schema: CreatedObject@1
+  response-transform: mappings/stored-object.jslt
+  result-key: resolved_insurance_objects
+ResolvePolicyReferences@1:
+  plugin: activity-remap
+  kind: remap
+  transform-file: mappings/resolve-relations.jslt
+  source-schema: PolicyReferencesContext@1
+  target-schema: PolicyRelations@1
+  result-key: resolved_policy
+CreatePolicy@1:
+  plugin: activity-http
+  kind: http
+  connection: policy-writer
+
+SendObligationData@1:
+  plugin: activity-http
+  kind: http
+  connection: obligation
+  result-key: resolved_obligation
+GetPaymentLink@1:
+  plugin: activity-http
+  kind: http
+  connection: payment-gateway
+  result-key: resolved_payment_link
+SendToEmail@1:
+  plugin: activity-mail
+  kind: mail
+  connection: mail
+  message-transform: mappings/mail-payment.jslt
+GetObligation@1:
+  plugin: activity-http
+  kind: http
+  connection: obligation
+  result-key: obligation
+GetPayment@1:
+  plugin: activity-http
+  kind: http
+  connection: payment-intake
+  result-key: payment
+SetStatus@1:
+  plugin: activity-remap
+  kind: remap
+  transform-file: mappings/timeout-status.jslt
+  source-schema: PaymentTimeoutContext@1
+  target-schema: PaymentTimeoutResult@1
+CheckPayment@1:
+  plugin: activity-remap
+  kind: remap
+  transform-file: mappings/payment-status.jslt
+  source-schema: PaymentCheckContext@1
+  target-schema: PaymentStatus@1
+
+GetPolicyProjection@1:
+  plugin: activity-http
+  kind: http
+  connection: policy-projector
+  url: /api/projections/{policy_id}
+  path-params:
+    policy_id: ctx.policy_id
+  retry-statuses: [404]
+  response-transform: mappings/projected-policy.jslt
+  result-key: projection
+GetPartyProjection@1:
+  plugin: activity-http
+  kind: http
+  connection: customer-profile
+  url: /api/parties/{party_id}
+  path-params:
+    party_id: item.targetId
+  items-transform: mappings/projection-parties.jslt
+  items-input-schema: PartyProjectionContext@1
+  items-schema: PartyProjectionRequests@1
+  response-transform: mappings/projected-party.jslt
+  result-schema: ResolvedPartyProjections@1
+  result-key: resolved_parties
+GetInshuranceObjectProjection@1:
+  plugin: activity-http
+  kind: http
+  connection: insurance-object
+  url: /api/objects/{object_id}
+  path-params:
+    object_id: ctx.data.projection.INSURED_OBJECT.targetId
+  result-key: resolved_objects
+ResolvePolicy@1:
+  plugin: activity-remap
+  kind: remap
+  transform-file: mappings/print-model.jslt
+  source-schema: PrintContext@1
+  target-schema: PrintModel@1
+  result-key: resolved_policy
+PrintPolicy@1:
+  plugin: activity-http
+  kind: http
+  connection: document-renderer
+  method: POST
+  url: /api/templates/process
+  multipart:
+    data:
+      json: ctx.data.resolved_policy
+    template:
+      resource: resources/osago_policy.docx
+      content-type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  response-file:
+    name: ctx.policy_id
+    extension: .docx
+    content-type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  response-transform: mappings/render-result.jslt
+  request-timeout-seconds: 25
+ConvertToPdf@1:
+  plugin: activity-http
+  kind: http
+  connection: document-converter
+  method: POST
+  url: /v1/convert/file
+  multipart:
+    file:
+      artifact: ctx.data.docx_file
+  response-file:
+    name: ctx.policy_id
+    extension: .pdf
+    content-type: application/pdf
+  response-transform: mappings/convert-result.jslt
+  request-timeout-seconds: 25
+UploadFileActivity@1:
+  plugin: activity-http
+  kind: http
+  connection: file-storage
+  method: POST
+  url: /api/v1/files
+  multipart:
+    bucketName: { text: swagger-test-bucket }
+    entity_type: { text: contract }
+    tags: { text: legal }
+    file:
+      artifact: ctx.data.pdf_file
+  request-timeout-seconds: 25
+SendEmailNotification@1:
+  plugin: activity-mail
+  kind: mail
+  connection: mail
+  message-transform: mappings/mail-print.jslt
+SendErrorEmailNotification@1:
+  plugin: activity-mail
+  kind: mail
+  connection: mail
+  message-transform: mappings/mail-print-error.jslt
+
+PreparePartyProjection@1:
+  plugin: activity-remap
+  kind: remap
+  transform-file: mappings/projection-parties.jslt
+  source-schema: PartyProjectionContext@1
+  target-schema: PartyProjectionRequests@1
+  result-key: party_requests
+GetPartyProfile@1:
+  plugin: activity-http
+  kind: http
+  connection: customer-profile
+  method: GET
+  url: /api/parties/{party_id}
+  path-params:
+    party_id: ctx.item.targetId
+  response-schema: PartyProfileResponse@1
+  result-key: person

@@ -1,0 +1,19 @@
+{
+  "plugins": {
+    "activity-http": {
+      "version": "0.1.0",
+      "sha256": "566e213ebbc7e4b576ea7ee6b81e46d8208d37880e29e499d7b37d8b82932362",
+      "jar": "/home/maxim/Documents/Docs/miSources/java/temporal-work-api/build/activity-catalog/plugins/activity-http/0.1.0/566e213ebbc7e4b576ea7ee6b81e46d8208d37880e29e499d7b37d8b82932362.jar"
+    },
+    "activity-mail": {
+      "version": "0.1.0",
+      "sha256": "57add4843ef6717ccd01d713967b4146b3fe48ed919e925ef70f1d919c72b775",
+      "jar": "/home/maxim/Documents/Docs/miSources/java/temporal-work-api/build/activity-catalog/plugins/activity-mail/0.1.0/57add4843ef6717ccd01d713967b4146b3fe48ed919e925ef70f1d919c72b775.jar"
+    },
+    "activity-remap": {
+      "version": "0.1.0",
+      "sha256": "f009dcae1c5c002ab9ddd1873b215a2bd5367de7b7617099e57c4f22218b22c1",
+      "jar": "/home/maxim/Documents/Docs/miSources/java/temporal-work-api/build/activity-catalog/plugins/activity-remap/0.1.0/f009dcae1c5c002ab9ddd1873b215a2bd5367de7b7617099e57c4f22218b22c1.jar"
+    }
+  }
+}

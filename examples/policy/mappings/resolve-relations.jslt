@@ -1,0 +1,17 @@
+def external(type, system, id)
+  {"type": $type, "targetType": "EXTERNAL", "targetSystem": $system, "targetId": $id}
+
+let objects = [for (fallback(.data.resolved_insurance_objects, []))
+  external("INSURED_OBJECT", "INSURANCE_OBJECT", .objectId)
+]
+let parties = flatten([for (fallback(.data.resolved_parties, []))
+  let id = .partyId
+  let roles = if (is-array(.role)) .role else if (.role) [.role] else []
+  [for ($roles)
+    external(if (. == "POLICYHOLDER") "POLICY_HOLDER" else ., "CUSTOMER_PROFILE", $id)
+  ]
+])
+{
+  "policyId": .data.policy_data.policyId,
+  "relations": fallback(.data.policy_data.relations, []) + $objects + $parties
+}

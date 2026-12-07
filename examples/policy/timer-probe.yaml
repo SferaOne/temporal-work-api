@@ -1,0 +1,7 @@
+version: "2.0"
+pipeline:
+  name: TimerProbe
+  steps:
+    - name: timer
+      type: wait
+      timeout: 1m

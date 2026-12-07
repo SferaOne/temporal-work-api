@@ -1,0 +1,20 @@
+[for (fallback(.data.document.objects, []))
+  let vehicle = .document
+  {
+    "draftObjectId": fallback(.draftObjectId, ""),
+    "object": {
+      "objectType": fallback(.type, "UNKNOWN"),
+      "data": {
+        "mdmId": fallback(.mdmId, ""),
+        "maintenanceCardType": fallback(.maintenanceCardType, "0"),
+        "vehicleDocument": {
+          "vin": fallback($vehicle.vin, ""),
+          "licensePlate": fallback($vehicle.licensePlate, ""),
+          "writtenMake": fallback($vehicle.writtenMake, ""),
+          "writtenModel": fallback($vehicle.writtenModel, ""),
+          "productionYear": fallback($vehicle.productionYear, "")
+        }
+      }
+    }
+  }
+]

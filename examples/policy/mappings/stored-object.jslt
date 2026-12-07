@@ -1,0 +1,4 @@
+{
+  "draftObjectId": fallback(.item.draftObjectId, ""),
+  "objectId": .response.objectId
+}

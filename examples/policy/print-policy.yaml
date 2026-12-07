@@ -1,0 +1,69 @@
+version: '2.0'
+context:
+  schema:
+    policy_id: str
+activities:
+  GetPolicyProjection:
+    timeout: 30
+    retries: 3
+  GetPartyProjection:
+    timeout: 10
+  GetInshuranceObjectProjection:
+    timeout: 10
+  ResolvePolicy:
+    timeout: 10
+  PrintPolicy:
+    timeout: 30
+  ConvertToPdf:
+    timeout: 30
+  UploadFileActivity:
+    timeout: 30
+  SendEmailNotification:
+    timeout: 30
+  SendErrorEmailNotification:
+    timeout: 10
+pipeline:
+  name: PrintPolicyWorkflow
+  steps:
+    - name: get_policy
+      type: sequential
+      activity: GetPolicyProjection
+      output: projection
+    - name: get_external_data
+      type: parallel
+      activities:
+        - activity: GetPartyProjection
+          output: resolved_parties
+        - activity: GetInshuranceObjectProjection
+          output: resolved_objects
+    - name: resolve_policy
+      type: sequential
+      activity: ResolvePolicy
+      output: resolved_policy
+    - name: print_policy
+      type: sequential
+      activity: PrintPolicy
+      output:
+        - file_name
+        - file_size
+        - docx_file
+    - name: convert_to_pdf
+      type: sequential
+      activity: ConvertToPdf
+      output:
+        - converted_file_name
+        - converted_file_size
+        - pdf_file
+    - name: last_milestone
+      type: parallel
+      activities:
+        - activity: UploadFileActivity
+          output:
+            - uuid
+            - checksum
+        - activity: SendEmailNotification
+          output: message_id
+    - name: error_handling
+      type: conditional
+      condition: on_failure
+      activity: SendErrorEmailNotification

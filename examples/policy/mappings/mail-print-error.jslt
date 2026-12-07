@@ -1,0 +1,4 @@
+{
+  "subject": "Notify. Create Policy ID:" + string(.policy_id),
+  "text": "Error on create invoice"
+}

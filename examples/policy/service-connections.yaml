@@ -1,0 +1,30 @@
+draft: { base-url: "http://172.26.0.1:8093" }
+policy-writer: { base-url: "http://172.26.0.1:8080" }
+obligation: { base-url: "http://172.26.0.1:8085" }
+payment-gateway: { base-url: "http://172.26.0.1:8082" }
+payment-intake: { base-url: "http://172.26.0.1:8083" }
+refund: { base-url: "http://172.26.0.1:8084" }
+customer-profile: { base-url: "http://172.26.0.1:8090" }
+insurance-object: { base-url: "http://172.26.0.1:8092" }
+policy-projector: { base-url: "http://172.26.0.1:8081" }
+document-renderer: { base-url: "http://172.26.0.1:8095" }
+spreadsheet-renderer: { base-url: "http://172.26.0.1:8095" }
+self-service: { base-url: "http://172.21.0.1:5654" }
+document-converter: { base-url: "http://172.21.0.1:8180" }
+file-storage:
+  base-url: "http://172.26.0.1:8190"
+  headers-env:
+    X-API-Key: POLICY_FILE_STORAGE_API_KEY
+mail:
+  delivery: file
+  from: workflow@example.invalid
+  to: capture@example.invalid
+mail-smtp:
+  delivery: smtp
+  host: smtp.gmail.com
+  port: 587
+  security: starttls
+  from-env: POLICY_MAIL_FROM
+  to-env: POLICY_MAIL_TO
+  username-env: POLICY_MAIL_USERNAME
+  password-env: POLICY_MAIL_PASSWORD

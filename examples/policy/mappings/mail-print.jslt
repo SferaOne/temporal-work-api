@@ -1,0 +1,5 @@
+{
+  "subject": "Notify. Create Policy ID:" + string(.policy_id),
+  "text": "✅ Invoice ready: Файл во вложении",
+  "attachments": [.data.pdf_file]
+}

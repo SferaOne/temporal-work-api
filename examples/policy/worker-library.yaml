@@ -1,0 +1,15 @@
+connections-file: service-connections.yaml
+schemas-file: java-schemas.yaml
+start-context-schemas:
+  create-policy.yaml: CreatePolicyInput@1
+plugins:
+  activity-http: {version: 0.1.0, jar: ../../activity-http/build/libs/activity-http-0.1.0.jar}
+  activity-remap: {version: 0.1.0, jar: ../../activity-remap/build/libs/activity-remap-0.1.0.jar}
+  activity-mail: {version: 0.1.0, jar: ../../activity-mail/build/libs/activity-mail-0.1.0.jar}
+  activity-grpc: {version: 0.1.0, jar: ../../activity-grpc/build/libs/activity-grpc-0.1.0.jar}
+  activity-kafka: {version: 0.1.0, jar: ../../activity-kafka/build/libs/activity-kafka-0.1.0.jar}
+  activity-nats: {version: 0.1.0, jar: ../../activity-nats/build/libs/activity-nats-0.1.0.jar}
+  activity-rabbitmq: {version: 0.1.0, jar: ../../activity-rabbitmq/build/libs/activity-rabbitmq-0.1.0.jar}
+  activity-redis: {version: 0.1.0, jar: ../../activity-redis/build/libs/activity-redis-0.1.0.jar}
+resources:
+  resources/osago_policy.docx: ../../../../Docker/temporal/app/service/template/osago_policy.docx

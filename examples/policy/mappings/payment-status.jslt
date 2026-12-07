@@ -1,0 +1,17 @@
+let link = .data.resolved_payment_link
+let obligation = .data.obligation
+let payment = .data.payment.payload
+let amount = number($payment.amount, null)
+{
+  "result_status":
+    if (.data.status != null) .data.status
+    else if ($obligation.id and .policy_id and $link.id and $amount != null
+             and $link.payload.obligationId == $obligation.id
+             and $payment.obligationId == $obligation.id
+             and $payment.obligation.policyId == $obligation.payload.policyId
+             and $payment.externalPaymentId == $link.id
+             and .policy_id == $payment.obligation.policyId
+             and $amount == number($obligation.payload.amount, null))
+      "received"
+    else "rejected"
+}

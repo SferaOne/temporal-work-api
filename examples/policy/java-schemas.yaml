@@ -1,0 +1,295 @@
+CreatePolicyInput@1:
+  type: object
+  required: [policy_id, draft_id]
+  properties:
+    policy_id: { type: string, pattern: '\S' }
+    draft_id: { type: string, pattern: '\S' }
+DraftResponse@1:
+  type: object
+  required: [document]
+  properties:
+    document:
+      type: object
+      required: [insuranceContract]
+      properties:
+        parties: { type: array }
+        objects: { type: array }
+        insuranceContract:
+          type: object
+          required: [totalPremiumAmount]
+          properties:
+            totalPremiumAmount: { type: [number, string] }
+DraftParties@1:
+  type: array
+  items:
+    type: object
+    required: [draftPartyId, role, person]
+    properties:
+      draftPartyId: { type: [string, 'null'] }
+      role: { type: [string, array, 'null'], items: { type: string } }
+      person: { type: object }
+DraftObjects@1:
+  type: array
+  items:
+    type: object
+    required: [draftObjectId, object]
+    properties:
+      draftObjectId: { type: [string, 'null'] }
+      object: { type: object }
+CreatedParty@1:
+  type: object
+  required: [partyId]
+  properties:
+    partyId: { type: string, minLength: 1 }
+CreatedObject@1:
+  type: object
+  required: [objectId]
+  properties:
+    objectId: { type: string, minLength: 1 }
+PolicyRelations@1:
+  type: object
+  required: [policyId, relations]
+  properties:
+    policyId: { type: string, minLength: 1 }
+    relations:
+      type: array
+      items:
+        type: object
+        required: [type, targetType]
+        properties:
+          type: {}
+          targetType: { type: string }
+          targetSystem: { type: string }
+          targetId: {}
+          value: {}
+PaymentStatus@1:
+  type: object
+  required: [result_status]
+  properties:
+    result_status: { enum: [received, rejected, cancelled, timeout] }
+PrintModel@1:
+  type: object
+  required: [insurer, policy, policy_holder, owner, inshurance_object, drivers, premium_calculation, additional, dates]
+  properties:
+    insurer:
+      type: object
+      properties: { name: {}, address: {}, license: {}, phone: {}, website: {} }
+    policy:
+      type: object
+      properties:
+        series: {}
+        number: {}
+        premium: {}
+        currency: { type: string }
+        start_datetime: {}
+        end_datetime: {}
+        coverage_periods:
+          type: array
+          items: { type: object, properties: { from: {}, to: {} } }
+    policy_holder: { type: object, properties: { full_name: {} } }
+    owner: { type: object, properties: { full_name: {} } }
+    inshurance_object:
+      type: object
+      properties:
+        with_trailer: {}
+        brand_model: { type: string }
+        vin: {}
+        registration_number: {}
+        document: { type: object, properties: { type: {}, series: {}, number: {} } }
+        usage:
+          type: object
+          properties:
+            personal: { type: boolean }
+            training: { type: boolean }
+            taxi: { type: boolean }
+            dangerous_goods: { type: boolean }
+            rental: { type: boolean }
+            regular_passenger: { type: boolean }
+            road_special: { type: boolean }
+            emergency_utility: { type: boolean }
+            other: { type: boolean }
+    drivers:
+      type: object
+      properties:
+        unlimited: { type: boolean }
+        limited: {}
+        DRIVERS:
+          type: array
+          items: { type: object, properties: { full_name: {}, license: {}, kbm: { type: number } } }
+    premium_calculation:
+      type: object
+      properties: { tb: {}, kt: {}, kbm: {}, kvs: {}, ko: {}, ks: {}, kp: {}, km: {}, total: {} }
+    additional: { type: object, properties: { insurer_contract_number: {}, hotline: {} } }
+    dates: { type: object, properties: { contract_date: {}, issue_date: {} } }
+
+DraftRemapContext@1:
+  type: object
+  required: [policy_id, data]
+  properties:
+    policy_id: { type: string, minLength: 1 }
+    data:
+      type: object
+      required: [document]
+      properties:
+        document:
+          type: object
+          properties:
+            parties: { type: [array, 'null'], items: { type: object } }
+            objects: { type: [array, 'null'], items: { type: object } }
+            insuranceContract: { type: [object, 'null'] }
+            internalIds: { type: [object, 'null'] }
+PolicyReferencesContext@1:
+  type: object
+  required: [data]
+  properties:
+    data:
+      type: object
+      required: [policy_data]
+      properties:
+        policy_data:
+          type: object
+          required: [policyId, relations]
+          properties:
+            policyId: { type: string }
+            relations: { type: array, items: { type: object } }
+        resolved_insurance_objects: { type: [array, 'null'], items: { type: object } }
+        resolved_parties: { type: [array, 'null'], items: { type: object } }
+PaymentTimeoutContext@1:
+  type: object
+  required: [data]
+  properties:
+    data: { type: object }
+PaymentCheckContext@1:
+  type: object
+  required: [policy_id, data]
+  properties:
+    policy_id: { type: string, minLength: 1 }
+    data:
+      type: object
+      properties:
+        status: { type: [string, 'null'] }
+        resolved_payment_link:
+          type: [object, 'null']
+          properties:
+            id: {}
+            payload: { type: [object, 'null'], properties: { obligationId: {} } }
+        obligation:
+          type: [object, 'null']
+          properties:
+            id: {}
+            payload:
+              type: [object, 'null']
+              properties:
+                amount: { type: [number, string, 'null'] }
+                policyId: {}
+        payment:
+          type: [object, 'null']
+          properties:
+            payload:
+              type: [object, 'null']
+              properties:
+                amount: { type: [number, string, 'null'] }
+                obligationId: {}
+                externalPaymentId: {}
+                obligation: { type: [object, 'null'], properties: { policyId: {} } }
+PrintContext@1:
+  type: object
+  required: [data]
+  properties:
+    data:
+      type: object
+      required: [projection]
+      properties:
+        projection:
+          type: object
+          properties:
+            INSURANCE_CONTRACT:
+              type: [object, 'null']
+              properties:
+                rates:
+                  type: [object, 'null']
+                  properties: { tb: {}, kt: {}, kbm: {}, kvs: {}, ko: {}, ks: {}, kpr: {}, km: {} }
+                contractNumber: {}
+                contractSeries: {}
+                totalPremiumAmount: {}
+                contractEffectiveDate: {}
+                expirationDate: {}
+                utilisationPeriods:
+                  items: { properties: { beginPeriod: {}, endPeriod: {} } }
+                driverLimitIndicator: {}
+                trailerIndicator: {}
+                issueDate: {}
+        resolved_parties:
+          type: [array, 'null']
+          items:
+            type: object
+            properties:
+              role: { type: string }
+              person:
+                properties:
+                  profile:
+                    properties:
+                      fullName: {}
+                      driverLicense: { properties: { series: {}, number: {} } }
+        resolved_objects:
+          type: [object, 'null']
+          properties:
+            document:
+              type: [object, 'null']
+              properties:
+                vehicleDocument: { properties: { writtenMake: {}, writtenModel: {}, vin: {}, licensePlate: {} } }
+
+PaymentTimeoutResult@1:
+  type: object
+  required: [status]
+  properties:
+    status: { const: timeout }
+
+PartyProjectionContext@1:
+  type: object
+  required: [data]
+  properties:
+    data:
+      type: object
+      required: [projection]
+      properties:
+        projection:
+          type: object
+          properties:
+            OWNER: { $ref: '#/$defs/optionalParty' }
+            POLICY_HOLDER: { $ref: '#/$defs/optionalParty' }
+            DRIVER:
+              anyOf:
+                - { $ref: '#/$defs/optionalParty' }
+                - { type: array, items: { $ref: '#/$defs/optionalParty' } }
+  $defs:
+    optionalParty:
+      type: [object, 'null']
+      properties:
+        targetId: { type: [string, 'null'] }
+
+PartyProjectionRequests@1:
+  type: array
+  items:
+    type: object
+    required: [role, targetId]
+    properties:
+      role: { enum: [OWNER, POLICY_HOLDER, DRIVER] }
+      targetId: { type: string, pattern: '\S' }
+
+ResolvedPartyProjections@1:
+  type: array
+  items:
+    type: object
+    required: [role, person]
+    properties:
+      role: { enum: [OWNER, POLICY_HOLDER, DRIVER] }
+      person: { type: object }
+
+PolicyProjectionInput@1:
+  type: object
+  required: [policy_id]
+  properties:
+    policy_id: { type: string, pattern: '\S' }
+PartyProfileResponse@1:
+  type: object

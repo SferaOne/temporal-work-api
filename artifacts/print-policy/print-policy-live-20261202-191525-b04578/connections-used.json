@@ -1,0 +1,11 @@
+{
+  "customer-profile": "http://172.26.0.1:8090",
+  "document-converter": "http://172.21.0.1:8180",
+  "document-renderer": "http://172.26.0.1:8095",
+  "file-storage": "http://172.26.0.1:8190",
+  "insurance-object": "http://172.26.0.1:8092",
+  "mail": {
+    "delivery": "file"
+  },
+  "policy-projector": "http://172.26.0.1:8081"
+}

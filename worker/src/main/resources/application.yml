@@ -1,0 +1,11 @@
+spring:
+  jackson:
+    deserialization:
+      fail-on-trailing-tokens: true
+      fail-on-unknown-properties: true
+server:
+  address: ${WORKER_HTTP_HOST:127.0.0.1}
+worker:
+  allowed-plugin-sha256: ${WORKER_ALLOWED_PLUGIN_SHA256:}
+  scenario:
+    state-dir: ${WORKER_SCENARIO_STATE_DIR:}

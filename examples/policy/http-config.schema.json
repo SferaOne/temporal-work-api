@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HTTP Activity configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "method": {
+      "enum": [
+        "GET",
+        "HEAD",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+      ],
+      "default": "GET"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^/(?!/)[^?#\\s\\\\]*$"
+    },
+    "path-params": {
+      "$ref": "#/$defs/scalar-map"
+    },
+    "headers": {
+      "$ref": "#/$defs/scalar-map"
+    },
+    "data": {},
+    "params": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/scalar"
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/scalar"
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "scalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean"
+      ]
+    },
+    "scalar-map": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/scalar"
+      }
+    }
+  }
+}

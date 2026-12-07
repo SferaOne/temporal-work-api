@@ -1,0 +1,7 @@
+{
+  "state": "RUNNING",
+  "task_queue": "print-policy-live-20261202-191525-b04578",
+  "namespace": "default",
+  "ready": true,
+  "release_sha256": "e5658d08c51233d7fbedbc2f3241c56dc246a480fe5c6c730542b274bff94a00"
+}

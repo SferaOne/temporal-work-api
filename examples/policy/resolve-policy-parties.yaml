@@ -1,0 +1,28 @@
+start-context-schema: PolicyProjectionInput@1
+activities:
+  GetPolicyProjection: {timeout: 12, retries: 3}
+  PreparePartyProjection: {timeout: 10, retries: 1}
+  GetPartyProfile: {timeout: 12, retries: 3}
+pipeline:
+  name: ResolvePolicyParties
+  steps:
+    - name: get_policy_projection
+      type: sequential
+      activity: GetPolicyProjection
+      output: projection
+    - name: prepare_party_requests
+      type: sequential
+      activity: PreparePartyProjection
+      output: party_requests
+    - name: resolve_parties
+      type: iterator
+      items: ctx.data.party_requests
+      steps:
+        - name: get_party
+          type: sequential
+          activity: GetPartyProfile
+          output: person
+      collect:
+        role: ctx.item.role
+        person: ctx.data.person
+      output: resolved_parties

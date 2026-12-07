@@ -1,0 +1,890 @@
+{
+  "success": true,
+  "data": {
+    "projection": {
+      "OWNER": {
+        "targetId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+        "targetType": "EXTERNAL",
+        "targetSystem": "CUSTOMER_PROFILE"
+      },
+      "DRIVER": [
+        {
+          "targetId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+          "targetType": "EXTERNAL",
+          "targetSystem": "CUSTOMER_PROFILE"
+        },
+        {
+          "targetId": "01a21d55-adbc-76d2-b5b6-76642055947d",
+          "targetType": "EXTERNAL",
+          "targetSystem": "CUSTOMER_PROFILE"
+        }
+      ],
+      "version": 1,
+      "policyId": "01a162e4-43fa-70c4-9dec-7277f39400b1",
+      "POLICY_HOLDER": {
+        "targetId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+        "targetType": "EXTERNAL",
+        "targetSystem": "CUSTOMER_PROFILE"
+      },
+      "INSURED_OBJECT": {
+        "targetId": "01a21d55-ad92-7e40-b0fc-a63366753802",
+        "targetType": "EXTERNAL",
+        "targetSystem": "INSURANCE_OBJECT"
+      },
+      "INSURANCE_CONTRACT": {
+        "rates": {
+          "km": 0.73,
+          "kn": 1,
+          "ko": 0.8,
+          "ks": 0.62,
+          "kt": 1.46,
+          "tb": 4200,
+          "kbm": 0.6,
+          "kpr": 1.43,
+          "kvs": 0.84,
+          "calculationTerms": "terms-6103"
+        },
+        "stoas": [
+          {
+            "address": "с. Верхоянск, ул. Марта 8, д. 4, 234825",
+            "fullName": "СТО АвтоМастер"
+          }
+        ],
+        "issueDate": "2025-06-15",
+        "reinsured": true,
+        "statusCode": 2,
+        "closingType": 1,
+        "purposeCode": 2,
+        "addendumType": 1,
+        "revisionDate": "2025-06-15T02:12:00Z",
+        "unionStateId": "ed1a21a3-2482-46d7-a41d-9a14e220bd23",
+        "premiumAmount": 7456.6,
+        "addendumNumber": "4975526873",
+        "addendumSeries": "АЦМ",
+        "contractNumber": "7450325461",
+        "contractSeries": "МБМ",
+        "expirationDate": "2026-06-15T23:59:59",
+        "handicappedCar": true,
+        "terminationDate": "2026-04-07T00:04:12",
+        "premiumSynchDate": "2025-06-15",
+        "trailerIndicator": false,
+        "terminationReason": "Продажа транспортного средства",
+        "primaryDrivingArea": "058cce68-48e3-4d15-8ad1-b23b8e1f547a",
+        "totalPremiumAmount": 7456.6,
+        "utilisationPeriods": [
+          {
+            "endPeriod": "2027-04-21",
+            "beginPeriod": "2026-12-26"
+          },
+          {
+            "endPeriod": "2027-08-04",
+            "beginPeriod": "2027-03-13"
+          },
+          {
+            "endPeriod": "2026-11-03",
+            "beginPeriod": "2026-06-17"
+          }
+        ],
+        "addendumClosingDate": "2025-06-15T02:12:00",
+        "classifiedIndicator": false,
+        "contractClosingDate": "2025-06-15T02:12:00",
+        "trailerLicensePlate": "Р367ХУ146",
+        "driverLimitIndicator": true,
+        "readyToSignIndicator": false,
+        "addendumEffectiveDate": "2025-06-15T00:00:00",
+        "confirmationDocuments": [
+          "12024d1b-c5ae-43d3-9000-a47135ad2e8b"
+        ],
+        "contractEffectiveDate": "2025-06-15T00:00:00",
+        "isShortInsurancePolicy": true,
+        "notPullReinsuranceInfos": [
+          {
+            "notPullEndDate": "2025-06-15T02:12:00Z",
+            "notPullInsurerId": 1096,
+            "notPullInsurerName": "ЗАО «Васильев-Владимиров»",
+            "notPullEffectiveDate": "2025-06-15T02:12:00Z",
+            "notPullPaymentAmount": 202395.93,
+            "notPullReinsuredType": "Форма 1",
+            "notPullContractNumber": 8310,
+            "notPullAmountInsurerOwnDeduction": 672723.24
+          }
+        ],
+        "premiumPaymentOrRefundDate": "2025-06-15",
+        "registrationTransitIndicator": false
+      },
+      "EXTERNAL_IDENTIFIERS": {
+        "contractId": "9cef6ede-39e2-4825-8ffc-406af2a52ae8",
+        "cisVersionId": 0,
+        "cisContractId": "8d8fdb20-4d04-427d-9946-a0375b066ab3"
+      },
+      "INSURED_OBJECT_TERMS": {
+        "objectId": "019a3333-3333-7333-8333-333333333333",
+        "risksByInsuranceKind": []
+      }
+    },
+    "resolved_objects": {
+      "objectId": "01a21d55-ad92-7e40-b0fc-a63366753802",
+      "objectType": "VEHICLE",
+      "status": "ACTIVE",
+      "version": 1,
+      "document": {
+        "mdmId": "71182273322",
+        "vehicleDocument": {
+          "vin": "K1Z7U1SZPZ4PPBFBE",
+          "writtenMake": "Ford",
+          "licensePlate": "Х842ВТ114",
+          "writtenModel": "V82",
+          "productionYear": 2008
+        },
+        "maintenanceCardType": "53"
+      },
+      "updatedAt": "2026-11-27T14:08:03.986861Z"
+    },
+    "resolved_parties": [
+      {
+        "role": "OWNER",
+        "person": {
+          "partyId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+          "partyType": "PERSON",
+          "status": "CANDIDATE",
+          "version": 1,
+          "profile": {
+            "inn": "857249880712",
+            "email": "ija_1973@example.net",
+            "phone": "+7 886 586 2824",
+            "snils": "06367517480",
+            "document": {
+              "type": "12",
+              "number": "294077",
+              "series": "8293",
+              "address": "0e8a15ac-7066-46eb-807c-af52c74b7190",
+              "lastName": "Петрова",
+              "birthDate": "1959-06-17",
+              "firstName": "Амвросий",
+              "birthPlace": "с. Комсомольск-на-Амуре",
+              "issuedDate": "2022-04-16",
+              "middleName": "Адамович",
+              "countryCode": "643",
+              "needFoivCheckIndicator": true
+            },
+            "fullName": "Петрова Амвросий Адамович",
+            "birthDate": "1959-06-17",
+            "driverLicense": {
+              "type": "20",
+              "number": "220875",
+              "series": "0402",
+              "issuedDate": "2017-03-30",
+              "countryCode": "643",
+              "drivingExperience": 25,
+              "firstLicensedDate": "2025-03-03"
+            }
+          },
+          "updatedAt": "2026-11-27T14:08:03.980907Z"
+        }
+      },
+      {
+        "role": "POLICY_HOLDER",
+        "person": {
+          "partyId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+          "partyType": "PERSON",
+          "status": "CANDIDATE",
+          "version": 1,
+          "profile": {
+            "inn": "857249880712",
+            "email": "ija_1973@example.net",
+            "phone": "+7 886 586 2824",
+            "snils": "06367517480",
+            "document": {
+              "type": "12",
+              "number": "294077",
+              "series": "8293",
+              "address": "0e8a15ac-7066-46eb-807c-af52c74b7190",
+              "lastName": "Петрова",
+              "birthDate": "1959-06-17",
+              "firstName": "Амвросий",
+              "birthPlace": "с. Комсомольск-на-Амуре",
+              "issuedDate": "2022-04-16",
+              "middleName": "Адамович",
+              "countryCode": "643",
+              "needFoivCheckIndicator": true
+            },
+            "fullName": "Петрова Амвросий Адамович",
+            "birthDate": "1959-06-17",
+            "driverLicense": {
+              "type": "20",
+              "number": "220875",
+              "series": "0402",
+              "issuedDate": "2017-03-30",
+              "countryCode": "643",
+              "drivingExperience": 25,
+              "firstLicensedDate": "2025-03-03"
+            }
+          },
+          "updatedAt": "2026-11-27T14:08:03.980907Z"
+        }
+      },
+      {
+        "role": "DRIVER",
+        "person": {
+          "partyId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+          "partyType": "PERSON",
+          "status": "CANDIDATE",
+          "version": 1,
+          "profile": {
+            "inn": "857249880712",
+            "email": "ija_1973@example.net",
+            "phone": "+7 886 586 2824",
+            "snils": "06367517480",
+            "document": {
+              "type": "12",
+              "number": "294077",
+              "series": "8293",
+              "address": "0e8a15ac-7066-46eb-807c-af52c74b7190",
+              "lastName": "Петрова",
+              "birthDate": "1959-06-17",
+              "firstName": "Амвросий",
+              "birthPlace": "с. Комсомольск-на-Амуре",
+              "issuedDate": "2022-04-16",
+              "middleName": "Адамович",
+              "countryCode": "643",
+              "needFoivCheckIndicator": true
+            },
+            "fullName": "Петрова Амвросий Адамович",
+            "birthDate": "1959-06-17",
+            "driverLicense": {
+              "type": "20",
+              "number": "220875",
+              "series": "0402",
+              "issuedDate": "2017-03-30",
+              "countryCode": "643",
+              "drivingExperience": 25,
+              "firstLicensedDate": "2025-03-03"
+            }
+          },
+          "updatedAt": "2026-11-27T14:08:03.980907Z"
+        }
+      },
+      {
+        "role": "DRIVER",
+        "person": {
+          "partyId": "01a21d55-adbc-76d2-b5b6-76642055947d",
+          "partyType": "PERSON",
+          "status": "CANDIDATE",
+          "version": 1,
+          "profile": {
+            "inn": "",
+            "email": "",
+            "phone": "",
+            "snils": "",
+            "document": {
+              "type": "12",
+              "number": "",
+              "series": "",
+              "address": "0e8a15ac-7066-46eb-807c-af52c74b7190",
+              "lastName": "Щербакова",
+              "birthDate": "1970-06-05",
+              "firstName": "Анжелика",
+              "birthPlace": "ст. Краснокамск",
+              "issuedDate": "",
+              "middleName": "Михайловна",
+              "countryCode": "",
+              "needFoivCheckIndicator": ""
+            },
+            "fullName": "Щербакова Анжелика Михайловна",
+            "birthDate": "1970-06-05",
+            "driverLicense": {
+              "type": "20",
+              "number": "180442",
+              "series": "3508",
+              "issuedDate": "2021-05-12",
+              "countryCode": "643",
+              "drivingExperience": 22,
+              "firstLicensedDate": "2008-12-26"
+            }
+          },
+          "updatedAt": "2026-11-27T14:08:04.028752Z"
+        }
+      }
+    ],
+    "resolved_policy": {
+      "insurer": {
+        "name": "АО «Совкомбанк страхование»",
+        "address": "Россия, 125284, г. Москва, вн.тер.г. муниципальный округ Беговой, пр-кт Ленинградский, д. 35 стр. 1",
+        "license": "СИ №1675",
+        "phone": "8 800 100-2-100",
+        "website": "https://sovcomins.ru/"
+      },
+      "policy": {
+        "series": "МБМ",
+        "number": "7450325461",
+        "premium": 7456.6,
+        "currency": "руб.",
+        "start_datetime": "2025-06-15T00:00:00",
+        "end_datetime": "2026-06-15T23:59:59",
+        "coverage_periods": [
+          {
+            "from": "2026-12-26",
+            "to": "2027-04-21"
+          },
+          {
+            "from": "2027-03-13",
+            "to": "2027-08-04"
+          },
+          {
+            "from": "2026-06-17",
+            "to": "2026-11-03"
+          }
+        ]
+      },
+      "policy_holder": {
+        "full_name": "Петрова Амвросий Адамович"
+      },
+      "owner": {
+        "full_name": "Петрова Амвросий Адамович"
+      },
+      "inshurance_object": {
+        "with_trailer": false,
+        "brand_model": "Ford V82",
+        "vin": "K1Z7U1SZPZ4PPBFBE",
+        "registration_number": "Х842ВТ114",
+        "document": {
+          "type": "Свидетельство о регистрации ТС",
+          "series": "67 ОТ",
+          "number": "97986"
+        },
+        "usage": {
+          "personal": true,
+          "training": false,
+          "taxi": false,
+          "dangerous_goods": false,
+          "rental": false,
+          "regular_passenger": false,
+          "road_special": false,
+          "emergency_utility": false,
+          "other": false
+        }
+      },
+      "drivers": {
+        "unlimited": false,
+        "limited": true,
+        "DRIVERS": [
+          {
+            "full_name": "Петрова Амвросий Адамович",
+            "license": "0402 220875",
+            "kbm": 0.74
+          },
+          {
+            "full_name": "Щербакова Анжелика Михайловна",
+            "license": "3508 180442",
+            "kbm": 0.74
+          }
+        ]
+      },
+      "premium_calculation": {
+        "tb": 4200,
+        "kt": 1.46,
+        "kbm": 0.6,
+        "kvs": 0.84,
+        "ko": 0.8,
+        "ks": 0.62,
+        "kp": 1.43,
+        "km": 0.73,
+        "total": 7456.6
+      },
+      "additional": {
+        "insurer_contract_number": "6296628206",
+        "hotline": "8 800 700-55-00"
+      },
+      "dates": {
+        "contract_date": "2025-06-15",
+        "issue_date": "2025-06-15"
+      }
+    },
+    "file_name": "01a162e4-43fa-70c4-9dec-7277f39400b1.docx",
+    "file_size": 294887,
+    "docx_file": {
+      "id": "4fe913a7a43a00e470fbce15722a48b248090529797eefefaf9a82bcb651df1c",
+      "name": "01a162e4-43fa-70c4-9dec-7277f39400b1.docx",
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "size": 294887
+    },
+    "converted_file_name": "01a162e4-43fa-70c4-9dec-7277f39400b1.pdf",
+    "converted_file_size": 118785,
+    "pdf_file": {
+      "id": "fa0bc4d1561ef6943268cb3b884e2c7eb1839444d6421d659eaa02d818ba113e",
+      "name": "01a162e4-43fa-70c4-9dec-7277f39400b1.pdf",
+      "content_type": "application/pdf",
+      "size": 118785
+    },
+    "message_id": "<2388dd8c-2e71-3c31-a656-887146df470b@temporal.local>",
+    "uuid": "84d4ebb3-dfe1-45c0-ab37-408cc0ac188e",
+    "checksum": "fa0bc4d1561ef6943268cb3b884e2c7eb1839444d6421d659eaa02d818ba113e"
+  },
+  "results": {
+    "GetPolicyProjection": {
+      "projection": {
+        "OWNER": {
+          "targetId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+          "targetType": "EXTERNAL",
+          "targetSystem": "CUSTOMER_PROFILE"
+        },
+        "DRIVER": [
+          {
+            "targetId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+            "targetType": "EXTERNAL",
+            "targetSystem": "CUSTOMER_PROFILE"
+          },
+          {
+            "targetId": "01a21d55-adbc-76d2-b5b6-76642055947d",
+            "targetType": "EXTERNAL",
+            "targetSystem": "CUSTOMER_PROFILE"
+          }
+        ],
+        "version": 1,
+        "policyId": "01a162e4-43fa-70c4-9dec-7277f39400b1",
+        "POLICY_HOLDER": {
+          "targetId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+          "targetType": "EXTERNAL",
+          "targetSystem": "CUSTOMER_PROFILE"
+        },
+        "INSURED_OBJECT": {
+          "targetId": "01a21d55-ad92-7e40-b0fc-a63366753802",
+          "targetType": "EXTERNAL",
+          "targetSystem": "INSURANCE_OBJECT"
+        },
+        "INSURANCE_CONTRACT": {
+          "rates": {
+            "km": 0.73,
+            "kn": 1,
+            "ko": 0.8,
+            "ks": 0.62,
+            "kt": 1.46,
+            "tb": 4200,
+            "kbm": 0.6,
+            "kpr": 1.43,
+            "kvs": 0.84,
+            "calculationTerms": "terms-6103"
+          },
+          "stoas": [
+            {
+              "address": "с. Верхоянск, ул. Марта 8, д. 4, 234825",
+              "fullName": "СТО АвтоМастер"
+            }
+          ],
+          "issueDate": "2025-06-15",
+          "reinsured": true,
+          "statusCode": 2,
+          "closingType": 1,
+          "purposeCode": 2,
+          "addendumType": 1,
+          "revisionDate": "2025-06-15T02:12:00Z",
+          "unionStateId": "ed1a21a3-2482-46d7-a41d-9a14e220bd23",
+          "premiumAmount": 7456.6,
+          "addendumNumber": "4975526873",
+          "addendumSeries": "АЦМ",
+          "contractNumber": "7450325461",
+          "contractSeries": "МБМ",
+          "expirationDate": "2026-06-15T23:59:59",
+          "handicappedCar": true,
+          "terminationDate": "2026-04-07T00:04:12",
+          "premiumSynchDate": "2025-06-15",
+          "trailerIndicator": false,
+          "terminationReason": "Продажа транспортного средства",
+          "primaryDrivingArea": "058cce68-48e3-4d15-8ad1-b23b8e1f547a",
+          "totalPremiumAmount": 7456.6,
+          "utilisationPeriods": [
+            {
+              "endPeriod": "2027-04-21",
+              "beginPeriod": "2026-12-26"
+            },
+            {
+              "endPeriod": "2027-08-04",
+              "beginPeriod": "2027-03-13"
+            },
+            {
+              "endPeriod": "2026-11-03",
+              "beginPeriod": "2026-06-17"
+            }
+          ],
+          "addendumClosingDate": "2025-06-15T02:12:00",
+          "classifiedIndicator": false,
+          "contractClosingDate": "2025-06-15T02:12:00",
+          "trailerLicensePlate": "Р367ХУ146",
+          "driverLimitIndicator": true,
+          "readyToSignIndicator": false,
+          "addendumEffectiveDate": "2025-06-15T00:00:00",
+          "confirmationDocuments": [
+            "12024d1b-c5ae-43d3-9000-a47135ad2e8b"
+          ],
+          "contractEffectiveDate": "2025-06-15T00:00:00",
+          "isShortInsurancePolicy": true,
+          "notPullReinsuranceInfos": [
+            {
+              "notPullEndDate": "2025-06-15T02:12:00Z",
+              "notPullInsurerId": 1096,
+              "notPullInsurerName": "ЗАО «Васильев-Владимиров»",
+              "notPullEffectiveDate": "2025-06-15T02:12:00Z",
+              "notPullPaymentAmount": 202395.93,
+              "notPullReinsuredType": "Форма 1",
+              "notPullContractNumber": 8310,
+              "notPullAmountInsurerOwnDeduction": 672723.24
+            }
+          ],
+          "premiumPaymentOrRefundDate": "2025-06-15",
+          "registrationTransitIndicator": false
+        },
+        "EXTERNAL_IDENTIFIERS": {
+          "contractId": "9cef6ede-39e2-4825-8ffc-406af2a52ae8",
+          "cisVersionId": 0,
+          "cisContractId": "8d8fdb20-4d04-427d-9946-a0375b066ab3"
+        },
+        "INSURED_OBJECT_TERMS": {
+          "objectId": "019a3333-3333-7333-8333-333333333333",
+          "risksByInsuranceKind": []
+        }
+      }
+    },
+    "GetInshuranceObjectProjection": {
+      "resolved_objects": {
+        "objectId": "01a21d55-ad92-7e40-b0fc-a63366753802",
+        "objectType": "VEHICLE",
+        "status": "ACTIVE",
+        "version": 1,
+        "document": {
+          "mdmId": "71182273322",
+          "vehicleDocument": {
+            "vin": "K1Z7U1SZPZ4PPBFBE",
+            "writtenMake": "Ford",
+            "licensePlate": "Х842ВТ114",
+            "writtenModel": "V82",
+            "productionYear": 2008
+          },
+          "maintenanceCardType": "53"
+        },
+        "updatedAt": "2026-11-27T14:08:03.986861Z"
+      }
+    },
+    "GetPartyProjection": {
+      "resolved_parties": [
+        {
+          "role": "OWNER",
+          "person": {
+            "partyId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+            "partyType": "PERSON",
+            "status": "CANDIDATE",
+            "version": 1,
+            "profile": {
+              "inn": "857249880712",
+              "email": "ija_1973@example.net",
+              "phone": "+7 886 586 2824",
+              "snils": "06367517480",
+              "document": {
+                "type": "12",
+                "number": "294077",
+                "series": "8293",
+                "address": "0e8a15ac-7066-46eb-807c-af52c74b7190",
+                "lastName": "Петрова",
+                "birthDate": "1959-06-17",
+                "firstName": "Амвросий",
+                "birthPlace": "с. Комсомольск-на-Амуре",
+                "issuedDate": "2022-04-16",
+                "middleName": "Адамович",
+                "countryCode": "643",
+                "needFoivCheckIndicator": true
+              },
+              "fullName": "Петрова Амвросий Адамович",
+              "birthDate": "1959-06-17",
+              "driverLicense": {
+                "type": "20",
+                "number": "220875",
+                "series": "0402",
+                "issuedDate": "2017-03-30",
+                "countryCode": "643",
+                "drivingExperience": 25,
+                "firstLicensedDate": "2025-03-03"
+              }
+            },
+            "updatedAt": "2026-11-27T14:08:03.980907Z"
+          }
+        },
+        {
+          "role": "POLICY_HOLDER",
+          "person": {
+            "partyId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+            "partyType": "PERSON",
+            "status": "CANDIDATE",
+            "version": 1,
+            "profile": {
+              "inn": "857249880712",
+              "email": "ija_1973@example.net",
+              "phone": "+7 886 586 2824",
+              "snils": "06367517480",
+              "document": {
+                "type": "12",
+                "number": "294077",
+                "series": "8293",
+                "address": "0e8a15ac-7066-46eb-807c-af52c74b7190",
+                "lastName": "Петрова",
+                "birthDate": "1959-06-17",
+                "firstName": "Амвросий",
+                "birthPlace": "с. Комсомольск-на-Амуре",
+                "issuedDate": "2022-04-16",
+                "middleName": "Адамович",
+                "countryCode": "643",
+                "needFoivCheckIndicator": true
+              },
+              "fullName": "Петрова Амвросий Адамович",
+              "birthDate": "1959-06-17",
+              "driverLicense": {
+                "type": "20",
+                "number": "220875",
+                "series": "0402",
+                "issuedDate": "2017-03-30",
+                "countryCode": "643",
+                "drivingExperience": 25,
+                "firstLicensedDate": "2025-03-03"
+              }
+            },
+            "updatedAt": "2026-11-27T14:08:03.980907Z"
+          }
+        },
+        {
+          "role": "DRIVER",
+          "person": {
+            "partyId": "01a21d55-ad8c-7401-a295-d25e575a886e",
+            "partyType": "PERSON",
+            "status": "CANDIDATE",
+            "version": 1,
+            "profile": {
+              "inn": "857249880712",
+              "email": "ija_1973@example.net",
+              "phone": "+7 886 586 2824",
+              "snils": "06367517480",
+              "document": {
+                "type": "12",
+                "number": "294077",
+                "series": "8293",
+                "address": "0e8a15ac-7066-46eb-807c-af52c74b7190",
+                "lastName": "Петрова",
+                "birthDate": "1959-06-17",
+                "firstName": "Амвросий",
+                "birthPlace": "с. Комсомольск-на-Амуре",
+                "issuedDate": "2022-04-16",
+                "middleName": "Адамович",
+                "countryCode": "643",
+                "needFoivCheckIndicator": true
+              },
+              "fullName": "Петрова Амвросий Адамович",
+              "birthDate": "1959-06-17",
+              "driverLicense": {
+                "type": "20",
+                "number": "220875",
+                "series": "0402",
+                "issuedDate": "2017-03-30",
+                "countryCode": "643",
+                "drivingExperience": 25,
+                "firstLicensedDate": "2025-03-03"
+              }
+            },
+            "updatedAt": "2026-11-27T14:08:03.980907Z"
+          }
+        },
+        {
+          "role": "DRIVER",
+          "person": {
+            "partyId": "01a21d55-adbc-76d2-b5b6-76642055947d",
+            "partyType": "PERSON",
+            "status": "CANDIDATE",
+            "version": 1,
+            "profile": {
+              "inn": "",
+              "email": "",
+              "phone": "",
+              "snils": "",
+              "document": {
+                "type": "12",
+                "number": "",
+                "series": "",
+                "address": "0e8a15ac-7066-46eb-807c-af52c74b7190",
+                "lastName": "Щербакова",
+                "birthDate": "1970-06-05",
+                "firstName": "Анжелика",
+                "birthPlace": "ст. Краснокамск",
+                "issuedDate": "",
+                "middleName": "Михайловна",
+                "countryCode": "",
+                "needFoivCheckIndicator": ""
+              },
+              "fullName": "Щербакова Анжелика Михайловна",
+              "birthDate": "1970-06-05",
+              "driverLicense": {
+                "type": "20",
+                "number": "180442",
+                "series": "3508",
+                "issuedDate": "2021-05-12",
+                "countryCode": "643",
+                "drivingExperience": 22,
+                "firstLicensedDate": "2008-12-26"
+              }
+            },
+            "updatedAt": "2026-11-27T14:08:04.028752Z"
+          }
+        }
+      ]
+    },
+    "ResolvePolicy": {
+      "resolved_policy": {
+        "insurer": {
+          "name": "АО «Совкомбанк страхование»",
+          "address": "Россия, 125284, г. Москва, вн.тер.г. муниципальный округ Беговой, пр-кт Ленинградский, д. 35 стр. 1",
+          "license": "СИ №1675",
+          "phone": "8 800 100-2-100",
+          "website": "https://sovcomins.ru/"
+        },
+        "policy": {
+          "series": "МБМ",
+          "number": "7450325461",
+          "premium": 7456.6,
+          "currency": "руб.",
+          "start_datetime": "2025-06-15T00:00:00",
+          "end_datetime": "2026-06-15T23:59:59",
+          "coverage_periods": [
+            {
+              "from": "2026-12-26",
+              "to": "2027-04-21"
+            },
+            {
+              "from": "2027-03-13",
+              "to": "2027-08-04"
+            },
+            {
+              "from": "2026-06-17",
+              "to": "2026-11-03"
+            }
+          ]
+        },
+        "policy_holder": {
+          "full_name": "Петрова Амвросий Адамович"
+        },
+        "owner": {
+          "full_name": "Петрова Амвросий Адамович"
+        },
+        "inshurance_object": {
+          "with_trailer": false,
+          "brand_model": "Ford V82",
+          "vin": "K1Z7U1SZPZ4PPBFBE",
+          "registration_number": "Х842ВТ114",
+          "document": {
+            "type": "Свидетельство о регистрации ТС",
+            "series": "67 ОТ",
+            "number": "97986"
+          },
+          "usage": {
+            "personal": true,
+            "training": false,
+            "taxi": false,
+            "dangerous_goods": false,
+            "rental": false,
+            "regular_passenger": false,
+            "road_special": false,
+            "emergency_utility": false,
+            "other": false
+          }
+        },
+        "drivers": {
+          "unlimited": false,
+          "limited": true,
+          "DRIVERS": [
+            {
+              "full_name": "Петрова Амвросий Адамович",
+              "license": "0402 220875",
+              "kbm": 0.74
+            },
+            {
+              "full_name": "Щербакова Анжелика Михайловна",
+              "license": "3508 180442",
+              "kbm": 0.74
+            }
+          ]
+        },
+        "premium_calculation": {
+          "tb": 4200,
+          "kt": 1.46,
+          "kbm": 0.6,
+          "kvs": 0.84,
+          "ko": 0.8,
+          "ks": 0.62,
+          "kp": 1.43,
+          "km": 0.73,
+          "total": 7456.6
+        },
+        "additional": {
+          "insurer_contract_number": "6296628206",
+          "hotline": "8 800 700-55-00"
+        },
+        "dates": {
+          "contract_date": "2025-06-15",
+          "issue_date": "2025-06-15"
+        }
+      }
+    },
+    "PrintPolicy": {
+      "file_name": "01a162e4-43fa-70c4-9dec-7277f39400b1.docx",
+      "file_size": 294887,
+      "docx_file": {
+        "id": "4fe913a7a43a00e470fbce15722a48b248090529797eefefaf9a82bcb651df1c",
+        "name": "01a162e4-43fa-70c4-9dec-7277f39400b1.docx",
+        "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 294887
+      }
+    },
+    "ConvertToPdf": {
+      "converted_file_name": "01a162e4-43fa-70c4-9dec-7277f39400b1.pdf",
+      "converted_file_size": 118785,
+      "pdf_file": {
+        "id": "fa0bc4d1561ef6943268cb3b884e2c7eb1839444d6421d659eaa02d818ba113e",
+        "name": "01a162e4-43fa-70c4-9dec-7277f39400b1.pdf",
+        "content_type": "application/pdf",
+        "size": 118785
+      }
+    },
+    "SendEmailNotification": {
+      "message_id": "<2388dd8c-2e71-3c31-a656-887146df470b@temporal.local>",
+      "status": "OK",
+      "message_file": {
+        "id": "63d6672743c3927322bdc50b20ea594154817eed5dbf0d37d16b4158fd33b866.eml",
+        "name": "2388dd8c-2e71-3c31-a656-887146df470b.eml",
+        "content_type": "message/rfc822",
+        "size": 163368
+      }
+    },
+    "UploadFileActivity": {
+      "uuid": "84d4ebb3-dfe1-45c0-ab37-408cc0ac188e",
+      "filename": "01a162e4-43fa-70c4-9dec-7277f39400b1.pdf",
+      "contentType": "application/pdf",
+      "size": 118785,
+      "checksum": "fa0bc4d1561ef6943268cb3b884e2c7eb1839444d6421d659eaa02d818ba113e",
+      "status": "READY",
+      "entityType": null,
+      "entityId": null,
+      "tags": [
+        "legal"
+      ],
+      "worm": {
+        "mode": "",
+        "retentionDays": 0,
+        "retainUntil": null,
+        "legalHold": false
+      },
+      "createdAt": "2026-12-02T16:16:00.731738Z",
+      "bucketId": "b-ece22f31-1613-4ab4-92ad-923aee56bd4b"
+    }
+  },
+  "wait_results": {},
+  "context": {
+    "policy_id": "01a162e4-43fa-70c4-9dec-7277f39400b1",
+    "workflow_id": "print-policy-live-20261202-191525-b04578",
+    "run_id": "01a2378a-2e29-7a35-abda-448f37952b71",
+    "start_time": "2026-12-02 16:15:32.393+00:00"
+  }
+}

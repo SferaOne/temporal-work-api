@@ -1,0 +1,96 @@
+version: "2.0"
+activities:
+  ReadProbe:
+    timeout: 5
+    retries: 1
+    config:
+      method: GET
+      url: /probe
+      headers:
+        X-Policy-Id: unused
+  Echo:
+    timeout: 5
+    retries: 1
+conditions:
+  is_vip_customer:
+    expression: "ctx.channel_id in ['vip', 'enterprise']"
+workflows:
+  TimerProbe:
+    scenario: ./timer-probe.yaml
+    task-queue: create-policy-queue
+pipeline:
+  name: DslExtensionProbe
+  steps:
+    - name: read_file_size
+      type: sequential
+      activity: ReadProbe
+      config:
+        headers:
+          X-Policy-Id: ctx.policy_id
+        params:
+          tag: ["one two", three]
+          omitted: null
+      output: [file_size]
+    - name: file_size
+      type: conditional
+      condition: on_boolean
+      source: "ctx.data.file_size > 10485760"
+      branches:
+        - case: true
+          steps:
+            - activity: Echo
+              config: { data: { flag: large } }
+              output: { size_route: flag }
+    - name: vip
+      type: conditional
+      condition: on_named
+      expressions:
+        - is_vip_customer
+        - "ctx.fraud_score > 80"
+      branches:
+        - case: true
+          steps:
+            - activity: Echo
+              config: { data: { flag: vip } }
+              output: { vip_route: flag }
+    - name: mask
+      type: conditional
+      condition: on_bits
+      source: ctx.condition_bits
+      bits:
+        - name: inventory_ok
+        - name: payment_verified
+        - name: fraud_passed
+        - name: is_vip
+      branches:
+        - case: ["0110", "1110"]
+          steps:
+            - activity: Echo
+              config: { data: { flag: fulfilled } }
+              output: { mask_route: flag }
+    - name: default_route
+      type: conditional
+      condition: on_choice
+      source: ctx.payment_type
+      branches:
+        - case: __default__
+          steps:
+            - activity: Echo
+              config: { data: { flag: manual } }
+              output: { fallback_route: flag }
+          goto: expire_child
+    - name: skipped
+      activity: Echo
+      config: { data: { flag: unexpected } }
+      output: { fallback_route: flag }
+    - name: expire_child
+      type: subflow
+      workflow: TimerProbe
+      input:
+        policy_id: "{{ctx.policy_id}}"
+      timeout: 1s
+      on_error:
+        steps:
+          - activity: Echo
+            config: { data: { flag: expired } }
+            output: { timeout_route: flag }

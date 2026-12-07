@@ -1,0 +1,64 @@
+target: 127.0.0.1:7233
+namespace: default
+task-queue: dsl-java-demo
+scenario: scenario.yaml
+
+plugins:
+  - id: activity-http
+    version: "0.1.0"
+    jar: plugins/activity-http-0.1.0.jar
+    sha256: "@HTTP_SHA256@"
+  - id: activity-remap
+    version: "0.1.0"
+    jar: plugins/activity-remap-0.1.0.jar
+    sha256: "@REMAP_SHA256@"
+
+bindings:
+  GetDraft: drafts.get@1
+  MapDraft: drafts.policy-fields@1
+
+connections:
+  drafts:
+    base-url: http://127.0.0.1:8990
+
+catalog:
+  drafts.get@1:
+    plugin: activity-http
+    kind: http
+    connection: drafts
+    method: GET
+    path: /{draft_id}.json
+    path-params:
+      draft_id: ctx.draft_id
+    response-schema: Draft@1
+    result-key: document
+  drafts.policy-fields@1:
+    plugin: activity-remap
+    kind: remap
+    input: ctx.data.document
+    source-schema: Draft@1
+    target-schema: PolicyFields@1
+    result-key: policy_fields
+    fields:
+      /policyId: /policyId
+      /premium:
+        from: /insuranceContract/totalPremiumAmount
+        as: number
+
+schemas:
+  Draft@1:
+    type: object
+    required: [policyId, insuranceContract]
+    properties:
+      policyId: {type: string}
+      insuranceContract:
+        type: object
+        required: [totalPremiumAmount]
+        properties:
+          totalPremiumAmount: {type: string}
+  PolicyFields@1:
+    type: object
+    required: [policyId, premium]
+    properties:
+      policyId: {type: string}
+      premium: {type: number}

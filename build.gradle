@@ -1,0 +1,227 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+
+plugins {
+    id 'base'
+    id 'org.springframework.boot' version '3.5.16' apply false
+    id 'com.gradleup.shadow' version '9.3.2' apply false
+}
+
+allprojects {
+    group = 'dev.temporalwork'
+    version = '0.1.0'
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(21)
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 21
+        options.encoding = 'UTF-8'
+    }
+}
+
+def activityPlugins = [
+        project(':activity-http'),
+        project(':activity-remap'),
+        project(':activity-mail'),
+        project(':activity-grpc'),
+        project(':activity-kafka'),
+        project(':activity-nats'),
+        project(':activity-rabbitmq'),
+        project(':activity-redis'),
+]
+def shadedActivities = [
+        project(':activity-mail'),
+        project(':activity-grpc'),
+        project(':activity-kafka'),
+        project(':activity-nats'),
+        project(':activity-rabbitmq'),
+        project(':activity-redis'),
+]
+
+configure(shadedActivities + [project(':worker')]) {
+    apply plugin: 'com.gradleup.shadow'
+
+    tasks.named('jar', Jar) {
+        enabled = false
+    }
+    tasks.named('shadowJar', ShadowJar) {
+        archiveClassifier = ''
+        exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+        exclude 'module-info.class', 'META-INF/versions/**/module-info.class'
+        filesMatching('META-INF/services/**') {
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        }
+        mergeServiceFiles()
+    }
+}
+
+project(':activity-plugin-api') {
+    dependencies {
+        compileOnly libs.pf4j
+        compileOnly platform(libs.jackson.bom)
+        compileOnly libs.jackson.databind
+    }
+}
+
+configure(activityPlugins) {
+    dependencies {
+        compileOnly project(':activity-plugin-api')
+        compileOnly libs.pf4j
+        compileOnly platform(libs.jackson.bom)
+        compileOnly libs.jackson.databind
+        annotationProcessor libs.pf4j
+    }
+
+    def artifactTask = shadedActivities.contains(project) ? 'shadowJar' : 'jar'
+    tasks.named(artifactTask, Jar) {
+        manifest.attributes(
+                'Plugin-Id': project.name,
+                'Plugin-Version': project.version.toString(),
+                'Plugin-Requires': '>=0.1.0 & <0.2.0'
+        )
+    }
+}
+
+configure(shadedActivities) {
+    tasks.named('shadowJar', ShadowJar) {
+        dependencies {
+            exclude(dependency('org.slf4j:slf4j-api:.*'))
+        }
+    }
+}
+
+project(':activity-grpc') {
+    dependencies {
+        implementation libs.grpc.netty.shaded
+        implementation libs.grpc.protobuf
+        implementation libs.grpc.stub
+        implementation libs.protobuf.util
+    }
+    tasks.named('shadowJar', ShadowJar) {
+        relocate('io.grpc', 'dev.temporalwork.grpc.internal.grpc') {
+            // Keep the pre-shaded Netty package aligned with its native resources.
+            exclude 'io.grpc.netty.shaded.io.netty.**'
+        }
+    }
+}
+
+project(':activity-mail') {
+    dependencies {
+        implementation libs.angus.mail
+    }
+}
+
+project(':activity-kafka') {
+    dependencies {
+        implementation libs.kafka.clients
+    }
+}
+
+project(':activity-nats') {
+    dependencies {
+        implementation libs.nats.client
+    }
+}
+
+project(':activity-rabbitmq') { dependencies { implementation libs.rabbitmq.client } }
+project(':activity-redis') { dependencies { implementation libs.jedis } }
+
+configure([project(':worker')]) {
+    apply plugin: 'org.springframework.boot'
+    springBoot { mainClass = 'dev.temporalwork.worker.WorkerApplication' }
+    tasks.named('bootJar') { archiveBaseName = 'worker-service' }
+    dependencies {
+        implementation platform('org.springframework.boot:spring-boot-dependencies:3.5.16')
+        implementation 'org.springframework.boot:spring-boot-starter-web'
+        implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.10.1'
+    }
+    tasks.named('shadowJar', ShadowJar) {
+        filesMatching(['META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports', 'META-INF/spring.factories', 'META-INF/spring.handlers', 'META-INF/spring.schemas']) {
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        }
+        append 'META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports'
+        append 'META-INF/spring.handlers'
+        append 'META-INF/spring.schemas'
+        transform(com.github.jengelman.gradle.plugins.shadow.transformers.PropertiesFileTransformer) {
+            paths = ['META-INF/spring.factories']
+            mergeStrategy = 'append'
+        }
+    }
+}
+
+project(':worker') {
+    dependencies {
+        implementation project(':activity-plugin-api')
+        implementation platform(libs.jackson.bom)
+        implementation libs.jackson.databind
+        implementation libs.slf4j.api
+        implementation libs.logback.classic
+        implementation platform(libs.otel.bom)
+        implementation libs.otel.autoconfigure
+        runtimeOnly libs.otel.otlp
+        implementation libs.snakeyaml
+        implementation libs.pf4j
+        implementation libs.temporal.sdk
+        implementation libs.json.schema.validator
+        implementation libs.jslt
+
+        testImplementation libs.temporal.testing
+        testImplementation platform(libs.junit.bom)
+        testImplementation libs.junit.jupiter
+        testRuntimeOnly libs.junit.platform.launcher
+    }
+    tasks.named('shadowJar', ShadowJar) {
+        manifest.attributes(
+                'Main-Class': 'dev.temporalwork.worker.Main',
+                'Implementation-Version': project.version.toString()
+        )
+    }
+    tasks.named('test', Test) {
+        useJUnitPlatform()
+        systemProperty 'release.version', project.version.toString()
+        inputs.dir(rootProject.layout.projectDirectory.dir('examples'))
+        activityPlugins.each { pluginProject ->
+            def taskName = shadedActivities.contains(pluginProject) ? 'shadowJar' : 'jar'
+            def pluginJar = pluginProject.tasks.named(taskName, Jar)
+            inputs.file(pluginJar.flatMap { it.archiveFile })
+        }
+    }
+}
+
+tasks.named('wrapper', Wrapper) {
+    gradleVersion = '9.3.1'
+    distributionType = Wrapper.DistributionType.BIN
+    distributionSha256Sum = 'b266d5ff6b90eada6dc3b20cb090e3731302e553a27c5d3e4df1f0d76beaff06'
+}
+
+def catalogArtifacts = activityPlugins.collect { plugin ->
+    def taskName = shadedActivities.contains(plugin) ? 'shadowJar' : 'jar'
+    [id: plugin.name, version: plugin.version.toString(), jar: plugin.tasks.named(taskName, Jar).flatMap { it.archiveFile }]
+}
+def catalogDirectory = layout.buildDirectory.dir('activity-catalog')
+tasks.register('stageActivityCatalog') {
+    inputs.files(catalogArtifacts.collect { it.jar })
+    outputs.dir(catalogDirectory)
+    doLast {
+        def directory = catalogDirectory.get().asFile
+        def index = [format: 'temporal-activity-catalog-1', plugins: [:]]
+        catalogArtifacts.each { plugin ->
+            File jar = plugin.jar.get().asFile
+            def sha = java.security.MessageDigest.getInstance('SHA-256')
+            jar.withInputStream { input ->
+                byte[] buffer = new byte[16384]
+                for (int size; (size = input.read(buffer)) != -1;) sha.update(buffer, 0, size)
+            }
+            String digest = java.util.HexFormat.of().formatHex(sha.digest())
+            File destination = new File(directory, "plugins/${plugin.id}/${plugin.version}/${digest}.jar")
+            destination.parentFile.mkdirs()
+            java.nio.file.Files.copy(jar.toPath(), destination.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            index.plugins[plugin.id] = [version: plugin.version, sha256: digest]
+        }
+        new File(directory, 'index.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(index)) + '\n'
+    }
+}

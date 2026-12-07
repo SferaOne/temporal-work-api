@@ -1,0 +1,62 @@
+let contract = .data.projection.INSURANCE_CONTRACT
+let parties = fallback(.data.resolved_parties, [])
+let holders = [for ($parties) .person.profile if (.role == "POLICY_HOLDER")]
+let holder = if (size($holders) > 0) $holders[0] else {}
+let owners = [for ($parties) .person.profile if (.role == "OWNER")]
+let owner = if (size($owners) > 0) $owners[0] else {}
+let vehicle = .data.resolved_objects.document.vehicleDocument
+let rates = $contract.rates
+{
+  "insurer": {
+    "name": "АО «Совкомбанк страхование»",
+    "address": "Россия, 125284, г. Москва, вн.тер.г. муниципальный округ Беговой, пр-кт Ленинградский, д. 35 стр. 1",
+    "license": "СИ №1675",
+    "phone": "8 800 100-2-100",
+    "website": "https://sovcomins.ru/"
+  },
+  "policy": {
+    "series": fallback($contract.contractSeries, ""),
+    "number": fallback($contract.contractNumber, ""),
+    "premium": fallback($contract.totalPremiumAmount, ""),
+    "currency": "руб.",
+    "start_datetime": fallback($contract.contractEffectiveDate, ""),
+    "end_datetime": fallback($contract.expirationDate, ""),
+    "coverage_periods": [for (fallback($contract.utilisationPeriods, []))
+      {"from": fallback(.beginPeriod, ""), "to": fallback(.endPeriod, "")}
+    ]
+  },
+  "policy_holder": {"full_name": fallback($holder.fullName, "")},
+  "owner": {"full_name": fallback($owner.fullName, "")},
+  "inshurance_object": {
+    "with_trailer": fallback($contract.trailerIndicator, ""),
+    "brand_model": join([fallback($vehicle.writtenMake, ""), fallback($vehicle.writtenModel, "")], " "),
+    "vin": fallback($vehicle.vin, ""),
+    "registration_number": fallback($vehicle.licensePlate, ""),
+    "document": {"type": "Свидетельство о регистрации ТС", "series": "67 ОТ", "number": "97986"},
+    "usage": {
+      "personal": true, "training": false, "taxi": false, "dangerous_goods": false,
+      "rental": false, "regular_passenger": false, "road_special": false,
+      "emergency_utility": false, "other": false
+    }
+  },
+  "drivers": {
+    "unlimited": $contract.driverLimitIndicator != true,
+    "limited": fallback($contract.driverLimitIndicator, ""),
+    "DRIVERS": [for ($parties)
+      let driver = .person.profile
+      {
+        "full_name": fallback($driver.fullName, ""),
+        "license": join([fallback($driver.driverLicense.series, ""), fallback($driver.driverLicense.number, "")], " "),
+        "kbm": 0.74
+      } if (.role == "DRIVER")
+    ]
+  },
+  "premium_calculation": {
+    "tb": fallback($rates.tb, ""), "kt": fallback($rates.kt, ""), "kbm": fallback($rates.kbm, ""),
+    "kvs": fallback($rates.kvs, ""), "ko": fallback($rates.ko, ""), "ks": fallback($rates.ks, ""),
+    "kp": fallback($rates.kpr, ""), "km": fallback($rates.km, ""),
+    "total": fallback($contract.totalPremiumAmount, "")
+  },
+  "additional": {"insurer_contract_number": "6296628206", "hotline": "8 800 700-55-00"},
+  "dates": {"contract_date": fallback($contract.issueDate, ""), "issue_date": fallback($contract.issueDate, "")}
+}

@@ -1,0 +1,10 @@
+.git
+.idea
+.gradle
+**/target
+**/build
+!worker/build
+worker/build/*
+!worker/build/libs
+worker/build/libs/*
+!worker/build/libs/worker-0.1.0.jar

@@ -1,0 +1,5 @@
+{
+  "converted_file_name": .response.name,
+  "converted_file_size": .response.size,
+  "pdf_file": .response
+}

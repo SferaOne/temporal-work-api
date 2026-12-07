@@ -1,0 +1,8 @@
+let link = .data.resolved_payment_link.payload
+{
+  "subject": "Notify. Payment link for policy ID:" + string(.policy_id),
+  "text": "\n Amount: " + string($link.amount)
+       + "\n Currency: " + fallback($link.currency, "")
+       + "\n Payment link: " + fallback($link.url, "")
+       + "\n Workflow ID: " + .workflow_id
+}

@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'temporal-work-api'
+
+include 'activity-plugin-api',
+        'activity-http',
+        'activity-remap',
+        'activity-mail',
+        'activity-grpc',
+        'activity-kafka',
+        'activity-nats',
+        'activity-rabbitmq',
+        'activity-redis',
+        'worker'

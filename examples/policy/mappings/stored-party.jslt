@@ -1,0 +1,5 @@
+{
+  "draftPartyId": fallback(.item.draftPartyId, ""),
+  "partyId": .response.partyId,
+  "role": .item.role
+}
